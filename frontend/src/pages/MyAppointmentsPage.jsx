@@ -8,6 +8,9 @@ import {
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
 
+const STETHOSCOPE_BANNER_IMG =
+  'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=80';
+
 export default function MyAppointmentsPage() {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -110,11 +113,45 @@ export default function MyAppointmentsPage() {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  // Derived summary counts (computed during render)
+  const bookedCount = appointments.filter((a) => a.status === 'booked').length;
+  const videoCount = appointments.filter((a) => a.visitType === 'video').length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+
   return (
     <section className="page-container">
-      <div className="page-header">
-        <h1>My Appointments</h1>
-        <p>Track all your upcoming and past clinic visits, filter by status or mode, and cancel booked slots.</p>
+      <div
+        className="page-banner"
+        style={{ backgroundImage: `url(${STETHOSCOPE_BANNER_IMG})` }}
+      >
+        <div className="page-banner-overlay">
+          <div>
+            <span className="banner-kicker">Patient Visit Tracker</span>
+            <h1>My Appointments</h1>
+            <p>
+              View every scheduled visit, filter by status or consultation mode, and cancel upcoming slots effortlessly.
+            </p>
+          </div>
+
+          <div className="stats-row">
+            <div className="stat-chip">
+              <strong>{appointments.length}</strong>
+              <span>Total</span>
+            </div>
+            <div className="stat-chip">
+              <strong>{bookedCount}</strong>
+              <span>Booked</span>
+            </div>
+            <div className="stat-chip">
+              <strong>{videoCount}</strong>
+              <span>Video</span>
+            </div>
+            <div className="stat-chip">
+              <strong>{completedCount}</strong>
+              <span>Completed</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="filter-bar">
@@ -147,6 +184,19 @@ export default function MyAppointmentsPage() {
             ))}
           </select>
         </div>
+
+        {(statusFilter !== 'All' || visitTypeFilter !== 'All') && (
+          <button
+            type="button"
+            className="btn-outline"
+            onClick={() => {
+              setStatusFilter('All');
+              setVisitTypeFilter('All');
+            }}
+          >
+            Reset Filters
+          </button>
+        )}
 
         <div className="filter-summary">
           Showing <strong>{filteredAppointments.length}</strong> of{' '}

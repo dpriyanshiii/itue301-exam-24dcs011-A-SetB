@@ -3,6 +3,9 @@ import { Navigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api/config';
 import { useAuth } from '../context/AuthContext';
 
+const DOCTOR_HERO_IMG =
+  'https://images.unsplash.com/photo-1640876777002-badf6aee5bcc?auto=format&fit=crop&w=1200&q=80';
+
 const VISIT_STAGES = [
   {
     step: 1,
@@ -74,12 +77,19 @@ export default function DoctorPanel() {
 
   return (
     <section className="page-container">
-      <div className="page-header">
-        <h1>Doctor Panel</h1>
-        <p>
-          Welcome, <strong>{user?.name || 'Doctor'}</strong>. Manage clinic availability
-          and move patients forward through each visit stage.
-        </p>
+      <div
+        className="page-banner doctor-banner"
+        style={{ backgroundImage: `url(${DOCTOR_HERO_IMG})` }}
+      >
+        <div className="page-banner-overlay">
+          <div>
+            <span className="banner-kicker">Clinician Workspace · Lazy-Loaded Module</span>
+            <h1>Doctor Panel</h1>
+            <p>
+              Welcome, <strong>{user?.name || 'Doctor'}</strong>. Manage clinic availability and move patients forward through each visit stage.
+            </p>
+          </div>
+        </div>
       </div>
 
       {statusFeedback && <div className="alert alert-info">{statusFeedback}</div>}
@@ -89,8 +99,7 @@ export default function DoctorPanel() {
           <h2>Patient Visit Status Updates</h2>
           <p className="muted">
             Appointments move strictly forward along the clinic workflow via{' '}
-            <code>PATCH /api/v1/appointments/:id/status</code>. Backward or skipped
-            transitions are rejected with HTTP 400.
+            <code>PATCH /api/v1/appointments/:id/status</code>. Backward or skipped transitions are rejected with HTTP 400.
           </p>
 
           <div className="workflow-steps">
@@ -107,8 +116,7 @@ export default function DoctorPanel() {
         <div className="form-card">
           <h2>Clinic Doctor Availability</h2>
           <p className="muted">
-            Toggling availability calls <code>PATCH /api/v1/doctors/:id</code> and
-            invalidates the backend <code>node-cache</code> entry immediately.
+            Toggling availability calls <code>PATCH /api/v1/doctors/:id</code> and invalidates the backend <code>node-cache</code> entry immediately.
           </p>
 
           <ul className="doctor-list">
@@ -125,7 +133,7 @@ export default function DoctorPanel() {
                   className={doc.isAvailable ? 'btn-success-sm' : 'btn-outline'}
                   onClick={() => handleToggleAvailability(doc._id)}
                 >
-                  {doc.isAvailable ? 'Available (Toggle)' : 'Unavailable (Toggle)'}
+                  {doc.isAvailable ? 'Available' : 'Unavailable'}
                 </button>
               </li>
             ))}

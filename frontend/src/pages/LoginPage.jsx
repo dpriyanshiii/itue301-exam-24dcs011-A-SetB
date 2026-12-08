@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api/config';
 import { useAuth } from '../context/AuthContext';
 
+const HERO_WAITING_IMG =
+  'https://images.unsplash.com/photo-1781989302296-805b5a8a2f2e?auto=format&fit=crop&w=1200&q=80';
+
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -15,6 +18,13 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  const fillDemo = (demoEmail, demoPass) => {
+    setMode('login');
+    setEmail(demoEmail);
+    setPassword(demoPass);
+    setError('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -61,11 +71,46 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="auth-container">
+    <section className="auth-split">
+      <div
+        className="auth-hero"
+        style={{ backgroundImage: `url(${HERO_WAITING_IMG})` }}
+      >
+        <div className="auth-hero-overlay">
+          <span className="hero-kicker">MediSlot Multi-Speciality Clinic</span>
+          <h1 className="hero-title">
+            Calm, conflict-free clinic scheduling.
+          </h1>
+          <p className="hero-desc">
+            Book specialists online without phone queues, choose in-person or
+            20%-off video visits, and track every visit stage in real time.
+          </p>
+
+          <div className="hero-highlights">
+            <div className="hero-pill">
+              <strong>Zero Clashes</strong>
+              <span>Instant slot locking</span>
+            </div>
+            <div className="hero-pill">
+              <strong>20% Off Video</strong>
+              <span>Remote consultations</span>
+            </div>
+            <div className="hero-pill">
+              <strong>Live Status</strong>
+              <span>Booked to completed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="auth-card">
         <div className="auth-header">
-          <h1>MediSlot Clinic Portal</h1>
-          <p>Book appointments online, skip phone queues, and track your visit live.</p>
+          <h2>{mode === 'login' ? 'Welcome back' : 'Create patient account'}</h2>
+          <p>
+            {mode === 'login'
+              ? 'Sign in to manage or book your clinic appointments.'
+              : 'Register in seconds to start booking appointments.'}
+          </p>
         </div>
 
         <div className="tab-switch">
@@ -154,18 +199,29 @@ export default function LoginPage() {
             {loading
               ? 'Please wait…'
               : mode === 'login'
-              ? 'Sign In'
+              ? 'Sign In to MediSlot'
               : 'Create Patient Account'}
           </button>
         </form>
 
         <div className="demo-hints">
-          <p>
-            <strong>Demo Patient:</strong> priyanshi@medislot.com / Patient@123
-          </p>
-          <p>
-            <strong>Demo Doctor:</strong> doctor@medislot.com / Doctor@123
-          </p>
+          <span className="demo-label">Quick demo login:</span>
+          <div className="demo-actions">
+            <button
+              type="button"
+              className="demo-chip"
+              onClick={() => fillDemo('priyanshi@medislot.com', 'Patient@123')}
+            >
+              Patient Demo
+            </button>
+            <button
+              type="button"
+              className="demo-chip"
+              onClick={() => fillDemo('doctor@medislot.com', 'Doctor@123')}
+            >
+              Doctor Demo
+            </button>
+          </div>
         </div>
       </div>
     </section>

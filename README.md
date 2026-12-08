@@ -142,10 +142,10 @@ The API listens on `http://localhost:5000` (base path `/api/v1/`).
 
 | Build Variant | Main JS Bundle File | Main JS Bundle Size | Gzipped Size | Separate `DoctorPanel` Chunk |
 | :--- | :--- | :---: | :---: | :---: |
-| **Before Lazy Loading** | `dist/assets/index-CQQvBG9P.js` | `182.76 kB` | `58.96 kB` | None (bundled in main JS) |
-| **After Lazy Loading** | `dist/assets/index-EGCn3686.js` | `181.19 kB` | `58.76 kB` | `DoctorPanel-dpuzMMew.js` (`3.02 kB` / `1.31 kB` gzip) |
+| **Before Lazy Loading** | `dist/assets/index-BpSbULqh.js` | `188.04 kB` | `60.36 kB` | None (bundled in main JS) |
+| **After Lazy Loading** | `dist/assets/index-oHI6Q37I.js` | `186.16 kB` | `60.11 kB` | `DoctorPanel-DkVOK1tH.js` (`3.32 kB` / `1.47 kB` gzip) |
 
-Moving `DoctorPanel` to a lazy-loaded route reduced the initial main JS bundle by `1.57 kB` and deferred loading the doctor-only code until an authenticated doctor visits `/doctor`.
+Moving `DoctorPanel` to a lazy-loaded route reduced the initial main JS bundle by `1.88 kB` and deferred loading the doctor-only code until an authenticated doctor visits `/doctor`.
 
 ---
 
